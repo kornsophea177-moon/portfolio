@@ -67,7 +67,16 @@
           <div class="photo-orbit orbit-two" aria-hidden="true"></div>
           <div class="photo-frame">
             <div class="photo-topline"><span>USER_PROFILE / KS-001</span><span class="photo-live"><i></i> SYSTEM ONLINE</span></div>
-            <img src="assets/profile.webp" alt="Korn Sophea wearing a navy suit" class="profile-photo" />
+            <div class="profile-slideshow" id="profile-slideshow" aria-label="Korn Sophea profile photos">
+              <img src="assets/profile.webp" alt="Korn Sophea wearing a navy suit" class="profile-photo slide is-active" />
+              <img src="assets/photo-2.jpg" alt="Korn Sophea portrait" class="profile-photo slide" />
+              <img src="assets/photo-3.jpg" alt="Korn Sophea portrait" class="profile-photo slide" />
+              <div class="slide-dots" role="tablist" aria-label="Choose profile photo">
+                <button type="button" class="slide-dot is-active" data-slide="0" aria-label="Show photo 1" aria-selected="true"></button>
+                <button type="button" class="slide-dot" data-slide="1" aria-label="Show photo 2" aria-selected="false"></button>
+                <button type="button" class="slide-dot" data-slide="2" aria-label="Show photo 3" aria-selected="false"></button>
+              </div>
+            </div>
             <div class="photo-caption"><span>IDENTITY VERIFIED // BUILDING WITH PURPOSE</span><span class="caption-arrow">↗</span></div>
           </div>
           <div class="floating-card experience-card"><span class="float-icon">[+]</span><strong>04<span>+</span></strong><small>YEARS<br />EXPERIENCE</small></div>
@@ -104,14 +113,6 @@
           <span>Ownership &amp; responsibility</span><span class="principle-sep">✳</span>
           <span>Team-first mindset</span><span class="principle-sep">✳</span>
           <span>Continuous learning</span>
-        </div>
-        <div class="about-gallery reveal" aria-label="Additional portraits of Korn Sophea">
-          <figure class="about-photo-card">
-            <img src="assets/photo-2.jpg" alt="Korn Sophea portrait" loading="lazy" />
-          </figure>
-          <figure class="about-photo-card">
-            <img src="assets/photo-3.jpg" alt="Korn Sophea portrait" loading="lazy" />
-          </figure>
         </div>
       </div>
     </section>

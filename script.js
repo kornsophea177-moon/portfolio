@@ -86,6 +86,49 @@
 
   document.getElementById('print-cv-btn')?.addEventListener('click', () => window.print());
 
+  // Hero USER_PROFILE photo slideshow
+  const slideshow = document.getElementById('profile-slideshow');
+  if (slideshow) {
+    const slides = Array.from(slideshow.querySelectorAll('.slide'));
+    const dots = Array.from(slideshow.querySelectorAll('.slide-dot'));
+    let activeSlide = 0;
+    let slideTimer = null;
+
+    const showSlide = (index) => {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === activeSlide));
+      dots.forEach((dot, i) => {
+        const isCurrent = i === activeSlide;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-selected', String(isCurrent));
+      });
+    };
+
+    const startTimer = () => {
+      if (prefersReducedMotion || slides.length < 2) return;
+      stopTimer();
+      slideTimer = window.setInterval(() => showSlide(activeSlide + 1), 4000);
+    };
+
+    const stopTimer = () => {
+      if (slideTimer) {
+        window.clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide || 0));
+        startTimer();
+      });
+    });
+
+    slideshow.addEventListener('mouseenter', stopTimer);
+    slideshow.addEventListener('mouseleave', startTimer);
+    startTimer();
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
